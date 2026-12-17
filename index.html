@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luna | Smart Finds — Finds that are actually worth it</title>
+<meta name="description" content="Smart finds that are actually worth it — beauty, home and deals under $20.">
+<style>
+  :root{
+    --bg:#fbf6f1; --card:#ffffff; --ink:#2b2320; --muted:#7a6c66;
+    --accent:#c9785d; --accent-dark:#a85d44; --soft:#f3e4da; --line:#eadbd1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:520px;margin:0 auto;padding:32px 18px 48px}
+  header{text-align:center;margin-bottom:22px}
+  .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 12px;display:block;object-fit:cover;object-position:50% 30%;border:3px solid #fff;
+    background:radial-gradient(circle at 30% 30%,#ffe9dc,#e7b49b);font-size:42px;box-shadow:0 6px 20px rgba(169,93,68,.25)}
+  h1{font-size:1.6rem;letter-spacing:-.01em}
+  .tag{color:var(--muted);margin-top:4px;font-size:.95rem}
+  .ai{display:inline-block;margin-top:10px;font-size:.75rem;background:var(--soft);color:var(--accent-dark);padding:4px 10px;border-radius:999px}
+  .social{display:flex;justify-content:center;gap:10px;margin-top:14px}
+  .social a{font-size:.85rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
+  .filters button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.85rem;cursor:pointer}
+  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .list{display:grid;gap:12px}
+  .item{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+  .item:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(43,35,32,.08)}
+  .thumb{flex:none;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--soft)}
+  .info{flex:1;min-width:0}
+  .info strong{display:block;font-size:.98rem}
+  .info span{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+  .badge{display:inline-block;margin-top:6px;font-size:.72rem;color:var(--accent-dark);background:#fbeee7;padding:2px 8px;border-radius:999px}
+  .go{flex:none;background:var(--accent);color:#fff;font-size:.8rem;font-weight:600;padding:8px 12px;border-radius:999px}
+  .item:hover .go{background:var(--accent-dark)}
+  .note{margin-top:26px;font-size:.75rem;color:var(--muted);text-align:center}
+  .note p+p{margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="luna.webp" alt="Luna, AI creator">
+    <h1>Luna | Smart Finds</h1>
+    <p class="tag">Smart finds that are actually worth it ✨ Beauty • Home • Deals under $20</p>
+    <span class="ai">🤖 AI creator · real products</span>
+    <nav class="social">
+      <a href="https://www.tiktok.com/@smartfindsbyluna" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </header>
+
+  <div class="filters" role="tablist" aria-label="Filter products">
+    <button class="on" data-f="all">All</button>
+    <button data-f="moisturizer">Moisturizers</button>
+    <button data-f="serum">Serums</button>
+    <button data-f="cleanser">Cleanse</button>
+    <button data-f="spf">SPF</button>
+    <button data-f="acne">Breakouts</button>
+  </div>
+
+  <main class="list" id="list"></main>
+
+  <footer class="note">
+    <p>#ad · As an Amazon Associate I earn from qualifying purchases. Prices and availability change — check Amazon for the current price.</p>
+    <p>Not medical advice. Patch-test new products. Videos on this account are AI-generated; products are real.</p>
+  </footer>
+</div>
+
+<script>
+  // Troque cada "LINK_AMAZON" pelo seu link da SiteStripe (com o seu tag de afiliado).
+  const products = [
+    {cat:"serum",       icon:"💧", name:"COSRX Snail 96% Mucin Essence", why:"The viral glass-skin essence",      badge:"TikTok viral", link:"https://link.amazon/B053BG33v"},
+    {cat:"moisturizer", icon:"🫧", name:"Neutrogena Hydro Boost Water Gel", why:"Bouncy gel hydration",             badge:"Best seller",  link:"https://link.amazon/A0i1MNpXo"},
+    {cat:"moisturizer", icon:"🤍", name:"Vanicream Daily Facial Moisturizer", why:"Sensitive skin hero, fragrance-free", badge:"Gentle",   link:"https://link.amazon/B04CT41cp"},
+    {cat:"spf",         icon:"☀️", name:"Beauty of Joseon Dayscreen SPF 30", why:"Lightweight daily SPF, no white cast", badge:"Fan favorite", link:"https://link.amazon/B0838ZDL3"},
+    {cat:"serum",       icon:"🧪", name:"The Ordinary Niacinamide 10% + Zinc 1%", why:"The cheapest step in my routine", badge:"Budget pick", link:"https://link.amazon/B0cqdw47T"},
+    {cat:"acne",        icon:"🩹", name:"Hero Cosmetics Mighty Patch", why:"Overnight pimple patches",                 badge:"Night routine", link:"https://link.amazon/B01JjxYQH"},
+    {cat:"cleanser",    icon:"🧼", name:"CeraVe Hydrating Facial Cleanser", why:"Derm-loved, non-stripping",          badge:"Classic",      link:"https://link.amazon/B0bE8pfZU"},
+    {cat:"serum",       icon:"🍊", name:"Acure Brightening Vitamin C Serum", why:"Budget vitamin C glow",             badge:"Glow",         link:"https://link.amazon/B07hemEPD"},
+    {cat:"serum",       icon:"🌙", name:"MEDITHERAPY Retinal Skin Booster", why:"Retinal at a drugstore price",       badge:"Night",        link:"https://link.amazon/B07kJsugQ"},
+    {cat:"moisturizer", icon:"🧴", name:"e.l.f. Holy Hydration! Face Cream", why:"Drugstore dupe for luxury creams",  badge:"Dupe",         link:"https://link.amazon/B0cfOO60V"}
+  ];
+  const list = document.getElementById("list");
+  function render(f){
+    list.innerHTML = "";
+    products.filter(p => f==="all" || p.cat===f).forEach(p => {
+      const a = document.createElement("a");
+      a.className = "item";
+      a.href = p.link; a.target = "_blank"; a.rel = "nofollow sponsored noopener";
+      a.innerHTML = `<div class="thumb" aria-hidden="true">${p.icon}</div>
+        <div class="info"><strong>${p.name}</strong><span>${p.why}</span><em class="badge">${p.badge}</em></div>
+        <div class="go">Shop</div>`;
+      list.appendChild(a);
+    });
+  }
+  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); render(b.dataset.f);
+  }));
+  render("all");
+</script>
+</body>
+</html>
