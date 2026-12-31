@@ -53,6 +53,7 @@
 
   <div class="filters" role="tablist" aria-label="Filter products">
     <button class="on" data-f="all">All</button>
+    <button data-f="tools">House cleaner tools</button>
     <button data-f="moisturizer">Moisturizers</button>
     <button data-f="serum">Serums</button>
     <button data-f="cleanser">Cleanse</button>
@@ -71,6 +72,8 @@
 <script>
   // Troque cada "LINK_AMAZON" pelo seu link da SiteStripe (com o seu tag de afiliado).
   const products = [
+    {cat:"tools",       icon:"🧮", name:"Clean Quote: price calculator", why:"For house cleaners. Know your price before you say yes", badge:"$9 once · my own tool", own:true, link:"https://andreylpusa.gumroad.com/l/lvjbcr"},
+    {cat:"tools",       icon:"📒", name:"Clean Ledger: money tracker", why:"For house cleaners. See who paid and what is left", badge:"$9 once · my own tool", own:true, link:"https://andreylpusa.gumroad.com/l/clean-ledger"},
     {cat:"serum",       icon:"💧", name:"COSRX Snail 96% Mucin Essence", why:"The viral glass-skin essence",      badge:"TikTok viral", link:"https://link.amazon/B053BG33v"},
     {cat:"moisturizer", icon:"🫧", name:"Neutrogena Hydro Boost Water Gel", why:"Bouncy gel hydration",             badge:"Best seller",  link:"https://link.amazon/A0i1MNpXo"},
     {cat:"moisturizer", icon:"🤍", name:"Vanicream Daily Facial Moisturizer", why:"Sensitive skin hero, fragrance-free", badge:"Gentle",   link:"https://link.amazon/B04CT41cp"},
@@ -88,10 +91,10 @@
     products.filter(p => f==="all" || p.cat===f).forEach(p => {
       const a = document.createElement("a");
       a.className = "item";
-      a.href = p.link; a.target = "_blank"; a.rel = "nofollow sponsored noopener";
+      a.href = p.link; a.target = "_blank"; a.rel = p.own ? "noopener" : "nofollow sponsored noopener";
       a.innerHTML = `<div class="thumb" aria-hidden="true">${p.icon}</div>
         <div class="info"><strong>${p.name}</strong><span>${p.why}</span><em class="badge">${p.badge}</em></div>
-        <div class="go">Shop</div>`;
+        <div class="go">${p.own ? "Get it" : "Shop"}</div>`;
       list.appendChild(a);
     });
   }
