@@ -1,108 +1,174 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luna | Smart Finds — Finds that are actually worth it</title>
-<meta name="description" content="Smart finds that are actually worth it — beauty, home and deals under $20.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<title>Luna | Smart Finds</title>
+<meta name="description" content="Digital tools for house cleaners and home bakers. Know your price before you say yes. One purchase, no subscription.">
+<meta property="og:title" content="Luna | Smart Finds">
+<meta property="og:description" content="Digital tools for house cleaners and home bakers. One purchase, no subscription.">
+<meta property="og:image" content="https://smartfindsbyluna.github.io/luna.webp">
+<meta property="og:url" content="https://smartfindsbyluna.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
 <style>
-  :root{
-    --bg:#fbf6f1; --card:#ffffff; --ink:#2b2320; --muted:#7a6c66;
-    --accent:#c9785d; --accent-dark:#a85d44; --soft:#f3e4da; --line:#eadbd1;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
-  .wrap{max-width:520px;margin:0 auto;padding:32px 18px 48px}
-  header{text-align:center;margin-bottom:22px}
-  .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 12px;display:block;object-fit:cover;object-position:50% 30%;border:3px solid #fff;
-    background:radial-gradient(circle at 30% 30%,#ffe9dc,#e7b49b);font-size:42px;box-shadow:0 6px 20px rgba(169,93,68,.25)}
-  h1{font-size:1.6rem;letter-spacing:-.01em}
-  .tag{color:var(--muted);margin-top:4px;font-size:.95rem}
-  .ai{display:inline-block;margin-top:10px;font-size:.75rem;background:var(--soft);color:var(--accent-dark);padding:4px 10px;border-radius:999px}
-  .social{display:flex;justify-content:center;gap:10px;margin-top:14px}
-  .social a{font-size:.85rem;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px}
-  .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none}
-  .filters button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:.85rem;cursor:pointer}
-  .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .list{display:grid;gap:12px}
-  .item{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
-  .item:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(43,35,32,.08)}
-  .thumb{flex:none;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-size:30px;background:var(--soft)}
-  .info{flex:1;min-width:0}
-  .info strong{display:block;font-size:.98rem}
-  .info span{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
-  .badge{display:inline-block;margin-top:6px;font-size:.72rem;color:var(--accent-dark);background:#fbeee7;padding:2px 8px;border-radius:999px}
-  .go{flex:none;background:var(--accent);color:#fff;font-size:.8rem;font-weight:600;padding:8px 12px;border-radius:999px}
-  .item:hover .go{background:var(--accent-dark)}
-  .note{margin-top:26px;font-size:.75rem;color:var(--muted);text-align:center}
-  .note p+p{margin-top:6px}
+:root{--bg:#08090b;--panel:#101215;--line:#2a2d31;--ink:#f3f0ea;--soft:#b3b0aa;--metal:linear-gradient(105deg,#fffdf8 0%,#cfc8ba 28%,#8f897d 46%,#f6f1e6 62%,#b9b2a3 100%)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font:300 16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+a:focus-visible{outline:2px solid #fffdf8;outline-offset:4px}
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
+.mark{font-weight:400;font-size:20px;letter-spacing:.02em;text-decoration:none}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:flex-end;isolation:isolate}
+.portrait{position:absolute;inset:0 0 16%;z-index:-1;-webkit-mask:linear-gradient(#000 48%,transparent 97%);mask:linear-gradient(#000 48%,transparent 97%)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.72) contrast(1.06) brightness(.82)}
+.ring{display:none}
+.hero .wrap{width:100%;padding-bottom:40px}
+h1 span{display:block}
+h1{font-weight:200;font-size:clamp(40px,11.4vw,92px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.hero p{margin-top:18px;color:#d5d1c9;max-width:36ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--metal);background-size:220% 100%;color:#111;font-weight:600;font-size:15px;text-decoration:none;transition:background-position .7s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{background-position:100% 0}
+.hero .btn{margin-top:28px}
+.tools{padding-top:72px;padding-bottom:40px}
+h2{font-weight:200;font-size:clamp(32px,7vw,58px);line-height:1.1;letter-spacing:-.035em}
+.tool{display:grid;gap:28px;padding:52px 0;border-bottom:1px solid var(--line)}
+.tool:last-of-type{border:0}
+.stage{perspective:1300px}
+.stage+div{position:relative;z-index:1}
+.screen{padding:1px;border-radius:16px;background:var(--metal);transform:rotateX(4deg) rotateY(-9deg);box-shadow:0 50px 90px -30px #000,0 0 110px -30px rgba(230,220,196,.34)}
+.tool:nth-of-type(even) .screen{transform:rotateX(4deg) rotateY(9deg)}
+.screen img{display:block;width:100%;height:auto;border-radius:15px}
+.tool h3{font-weight:300;font-size:30px;letter-spacing:-.025em;line-height:1.2}
+.who{color:#d8cfba;font-size:15px;margin-top:4px}
+.tool .say{color:var(--soft);margin-top:14px;max-width:42ch}
+.buy{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.price{font-weight:200;font-size:40px;letter-spacing:-.04em;line-height:1}
+.price small{font-size:14px;font-weight:300;letter-spacing:0;color:var(--soft);margin-left:8px}
+.note{color:var(--soft);font-size:14px}
+.trust{background:var(--panel);padding:72px 0;margin-top:56px}
+dl{margin-top:36px;display:grid}
+dl div{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+dt{font-weight:400;font-size:18px}
+dd{margin:0;color:var(--soft)}
+.edit{padding-top:80px;padding-bottom:80px}
+.edit>p{color:var(--soft);margin-top:16px;max-width:62ch;font-size:15px}
+.edit ul{list-style:none;padding:0;margin-top:32px}
+.edit li a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.edit li a:hover{padding-left:10px}
+.edit b{display:block;font-weight:400;line-height:1.4}
+.edit small{font-size:14px;color:var(--soft)}
+.edit i{font-style:normal;font-size:14px;color:#d8cfba;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--soft);font-size:14px}
+footer p{max-width:72ch}footer p+p{margin-top:10px}
+@media(min-width:820px){
+ .hero{min-height:min(100svh,900px);align-items:center}
+ .hero .wrap{padding-bottom:0;padding-top:60px}
+ h1{font-size:clamp(44px,5.3vw,78px)}
+ h1 span{white-space:nowrap}
+ .portrait{inset:auto max(4vw,calc(50vw - 560px)) auto auto;top:50%;transform:translateY(-47%);width:min(38vw,470px);aspect-ratio:3/4.2;border-radius:999px;overflow:hidden;-webkit-mask:none;mask:none}
+ .portrait img{object-position:50% 20%;filter:saturate(.78) contrast(1.05) brightness(.92)}
+ .ring{display:block;position:absolute;z-index:-2;top:50%;right:calc(max(4vw,50vw - 560px) - 12px);width:calc(min(38vw,470px) + 24px);aspect-ratio:494/682;transform:translateY(-47%);border-radius:999px;background:conic-gradient(from var(--a),#08090b 0 12%,#fffdf8 20%,#8f897d 27%,#08090b 40% 62%,#cfc8ba 72%,#fffdf8 76%,#08090b 88%);animation:turn 14s linear infinite;box-shadow:0 0 160px -30px rgba(230,220,196,.4)}
+ .ring::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:var(--bg)}
+ .tools{padding-top:96px}
+ .tool{grid-template-columns:1.35fr 1fr;gap:72px;align-items:center;padding:80px 0}
+ .tool:nth-of-type(even){grid-template-columns:1fr 1.35fr}
+ .tool:nth-of-type(even) .stage{order:2}
+ .tool h3{font-size:40px}
+ dl div{grid-template-columns:1fr 1.6fr;gap:32px;padding:26px 0}
+ .edit ul{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes turn{to{--a:360deg}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .screen{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
+ @keyframes rise{from{transform:rotateX(24deg) rotateY(-20deg) scale(.92)}}
+}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}html{scroll-behavior:auto}.btn,.edit li a{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img class="avatar" src="luna.webp" alt="Luna, AI creator">
-    <h1>Luna | Smart Finds</h1>
-    <p class="tag">Smart finds that are actually worth it ✨ Beauty • Home • Deals under $20</p>
-    <span class="ai">🤖 AI creator · real products</span>
-    <nav class="social">
-      <a href="https://www.tiktok.com/@smartfindsbyluna" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a>
-    </nav>
-  </header>
-
-  <div class="filters" role="tablist" aria-label="Filter products">
-    <button class="on" data-f="all">All</button>
-    <button data-f="tools">House cleaner tools</button>
-    <button data-f="moisturizer">Moisturizers</button>
-    <button data-f="serum">Serums</button>
-    <button data-f="cleanser">Cleanse</button>
-    <button data-f="spf">SPF</button>
-    <button data-f="acne">Breakouts</button>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">Smart Finds</a>
+  <nav aria-label="Social"><a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@smartfindsbyluna" target="_blank" rel="noopener">TikTok</a></nav>
+</div></header>
+<main>
+<div class="hero">
+  <div class="ring"></div>
+  <div class="portrait"><img src="luna.webp" alt="Luna, the AI-generated face of Smart Finds" width="1050" height="1400"></div>
+  <div class="wrap">
+    <h1><span>Know your worth.</span> <span>Then price it.</span></h1>
+    <p>Digital tools for people who run their own cleaning or baking business.</p>
+    <a class="btn" href="#tools">See the tools</a>
   </div>
-
-  <main class="list" id="list"></main>
-
-  <footer class="note">
-    <p>#ad · As an Amazon Associate I earn from qualifying purchases. Prices and availability change — check Amazon for the current price.</p>
-    <p>Not medical advice. Patch-test new products. Videos on this account are AI-generated; products are real.</p>
-  </footer>
 </div>
 
-<script>
-  // Troque cada "LINK_AMAZON" pelo seu link da SiteStripe (com o seu tag de afiliado).
-  const products = [
-    {cat:"tools",       icon:"🧮", name:"Clean Quote: price calculator", why:"For house cleaners. Know your price before you say yes", badge:"$9 once · my own tool", own:true, link:"https://andreylpusa.gumroad.com/l/lvjbcr"},
-    {cat:"tools",       icon:"📒", name:"Clean Ledger: money tracker", why:"For house cleaners. See who paid and what is left", badge:"$9 once · my own tool", own:true, link:"https://andreylpusa.gumroad.com/l/clean-ledger"},
-    {cat:"serum",       icon:"💧", name:"COSRX Snail 96% Mucin Essence", why:"The viral glass-skin essence",      badge:"TikTok viral", link:"https://link.amazon/B053BG33v"},
-    {cat:"moisturizer", icon:"🫧", name:"Neutrogena Hydro Boost Water Gel", why:"Bouncy gel hydration",             badge:"Best seller",  link:"https://link.amazon/A0i1MNpXo"},
-    {cat:"moisturizer", icon:"🤍", name:"Vanicream Daily Facial Moisturizer", why:"Sensitive skin hero, fragrance-free", badge:"Gentle",   link:"https://link.amazon/B04CT41cp"},
-    {cat:"spf",         icon:"☀️", name:"Beauty of Joseon Dayscreen SPF 30", why:"Lightweight daily SPF, no white cast", badge:"Fan favorite", link:"https://link.amazon/B0838ZDL3"},
-    {cat:"serum",       icon:"🧪", name:"The Ordinary Niacinamide 10% + Zinc 1%", why:"The cheapest step in my routine", badge:"Budget pick", link:"https://link.amazon/B0cqdw47T"},
-    {cat:"acne",        icon:"🩹", name:"Hero Cosmetics Mighty Patch", why:"Overnight pimple patches",                 badge:"Night routine", link:"https://link.amazon/B01JjxYQH"},
-    {cat:"cleanser",    icon:"🧼", name:"CeraVe Hydrating Facial Cleanser", why:"Derm-loved, non-stripping",          badge:"Classic",      link:"https://link.amazon/B0bE8pfZU"},
-    {cat:"serum",       icon:"🍊", name:"Acure Brightening Vitamin C Serum", why:"Budget vitamin C glow",             badge:"Glow",         link:"https://link.amazon/B07hemEPD"},
-    {cat:"serum",       icon:"🌙", name:"MEDITHERAPY Retinal Skin Booster", why:"Retinal at a drugstore price",       badge:"Night",        link:"https://link.amazon/B07kJsugQ"},
-    {cat:"moisturizer", icon:"🧴", name:"e.l.f. Holy Hydration! Face Cream", why:"Drugstore dupe for luxury creams",  badge:"Dupe",         link:"https://link.amazon/B0cfOO60V"}
-  ];
-  const list = document.getElementById("list");
-  function render(f){
-    list.innerHTML = "";
-    products.filter(p => f==="all" || p.cat===f).forEach(p => {
-      const a = document.createElement("a");
-      a.className = "item";
-      a.href = p.link; a.target = "_blank"; a.rel = p.own ? "noopener" : "nofollow sponsored noopener";
-      a.innerHTML = `<div class="thumb" aria-hidden="true">${p.icon}</div>
-        <div class="info"><strong>${p.name}</strong><span>${p.why}</span><em class="badge">${p.badge}</em></div>
-        <div class="go">${p.own ? "Get it" : "Shop"}</div>`;
-      list.appendChild(a);
-    });
-  }
-  document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".filters button").forEach(x => x.classList.remove("on"));
-    b.classList.add("on"); render(b.dataset.f);
-  }));
-  render("all");
-</script>
+<section class="wrap tools" id="tools">
+  <h2>The tools</h2>
+  <article class="tool">
+    <div class="stage"><div class="screen"><img src="clean-quote.webp" alt="Clean Quote showing $160 in costs and a suggested price of $200 per visit" width="1000" height="562"></div></div>
+    <div><h3>Clean Quote</h3><p class="who">For house cleaners</p>
+    <p class="say">Enter your hours, travel and supplies. Get a price per visit and a proposal you can print for the client.</p>
+    <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/lvjbcr" target="_blank" rel="noopener">Get Clean Quote</a></div></div>
+  </article>
+  <article class="tool">
+    <div class="stage"><div class="screen"><img src="clean-ledger.webp" alt="Clean Ledger showing payments received, expenses, net cash flow and unpaid jobs" width="1000" height="562" loading="lazy"></div></div>
+    <div><h3>Clean Ledger</h3><p class="who">For house cleaners</p>
+    <p class="say">Record jobs and expenses. See what came in, what went out and who has not paid you yet.</p>
+    <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/clean-ledger" target="_blank" rel="noopener">Get Clean Ledger</a></div></div>
+  </article>
+  <article class="tool">
+    <div class="stage"><div class="screen"><img src="bake-cost.webp" alt="Bake Cost showing a cookie recipe and its price sheet" width="1000" height="562" loading="lazy"></div></div>
+    <div><h3>Bake Cost</h3><p class="who">For home bakers</p>
+    <p class="say">Add ingredients, labor and packaging. Get a price per cookie, per dozen and per order.</p>
+    <div class="buy"><span class="price">$7<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/ttnhnd" target="_blank" rel="noopener">Get Bake Cost</a></div></div>
+  </article>
+  <article class="tool">
+    <div class="stage"><div class="screen"><img src="estimate-widget.webp" alt="Cleaning estimate form beside an estimated price range" width="1000" height="562" loading="lazy"></div></div>
+    <div><h3>Estimate Widget</h3><p class="who">For web designers</p>
+    <p class="say">Source code for a price estimator you can add to a cleaning company's website.</p>
+    <div class="buy"><span class="price">$29<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/nwlkpy" target="_blank" rel="noopener">Get the widget</a></div></div>
+  </article>
+  <p class="note">Real screens from each tool, filled with made-up example data.</p>
+</section>
+
+<section class="trust"><div class="wrap">
+  <h2>Before you buy</h2>
+  <dl>
+    <div><dt>Secure checkout on Gumroad</dt><dd>Gumroad handles the payment and gives you the download. This page never asks for your card.</dd></div>
+    <div><dt>No subscription</dt><dd>Each tool is a single purchase.</dd></div>
+    <div><dt>Made for desktop</dt><dd>The tools need a desktop computer and browser. They are in English and use US dollars. Phones have not been tested.</dd></div>
+    <div><dt>Ask first</dt><dd>Send a message on <a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a> with any question.</dd></div>
+  </dl>
+</div></section>
+
+<section class="wrap edit">
+  <h2>The skincare edit</h2>
+  <p>#ad These are affiliate links. As an Amazon Associate I earn from qualifying purchases. Check current prices and ingredients on Amazon, and patch-test new products.</p>
+  <ul>
+    <li><a href="https://link.amazon/B04CT41cp" target="_blank" rel="nofollow sponsored noopener"><span><b>Vanicream Daily Facial Moisturizer</b><small>Fragrance-free moisturizer</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/A0i1MNpXo" target="_blank" rel="nofollow sponsored noopener"><span><b>Neutrogena Hydro Boost Water Gel</b><small>Gel moisturizer</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B0cfOO60V" target="_blank" rel="nofollow sponsored noopener"><span><b>e.l.f. Holy Hydration! Face Cream</b><small>Face cream</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B0bE8pfZU" target="_blank" rel="nofollow sponsored noopener"><span><b>CeraVe Hydrating Facial Cleanser</b><small>Face wash</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B0838ZDL3" target="_blank" rel="nofollow sponsored noopener"><span><b>Beauty of Joseon Dayscreen SPF 30</b><small>Daily sunscreen</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B053BG33v" target="_blank" rel="nofollow sponsored noopener"><span><b>COSRX Snail 96% Mucin Essence</b><small>Essence</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B0cqdw47T" target="_blank" rel="nofollow sponsored noopener"><span><b>The Ordinary Niacinamide 10% + Zinc 1%</b><small>Serum</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B07hemEPD" target="_blank" rel="nofollow sponsored noopener"><span><b>Acure Brightening Vitamin C Serum</b><small>Serum</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B07kJsugQ" target="_blank" rel="nofollow sponsored noopener"><span><b>MEDITHERAPY Retinal Skin Booster</b><small>Retinal treatment</small></span><i>Amazon</i></a></li>
+    <li><a href="https://link.amazon/B01JjxYQH" target="_blank" rel="nofollow sponsored noopener"><span><b>Hero Cosmetics Mighty Patch</b><small>Pimple patches</small></span><i>Amazon</i></a></li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>Luna is an AI-generated character, and the videos on this account are made with AI. The tools are built with AI assistance by a small independent maker.</p>
+  <p>The calculators give estimates. They do not guarantee a profit or replace tax advice.</p>
+</div></footer>
 </body>
 </html>
