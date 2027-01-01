@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap");
-:root{color-scheme:dark;--bg:#08090b;--panel:#101215;--line:#2a2d31;--ink:#f3f0ea;--soft:#b3b0aa;--gold:#e6cda2;--metal:linear-gradient(105deg,#fffdf8 0%,#cfc8ba 28%,#8f897d 46%,#f6f1e6 62%,#b9b2a3 100%)}
+:root{color-scheme:dark;--bg:#090b0a;--panel:#111513;--line:#2b302d;--ink:#f3f0ea;--soft:#b3b0aa;--gold:#e6cda2;--metal:linear-gradient(105deg,#fbeccb 0%,#e9cf9c 34%,#c9a467 58%,#f3deb2 100%)}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{max-width:760px;margin:0 auto;padding:22px 24px 64px;font:300 16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -40,3 +40,7 @@ input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--gold
  .top,button,.change,.promo,.screen{display:none}
  input{border:0;border-bottom:1px solid #777;border-radius:0;background:#fff}
 }
+.shop{list-style:none;padding:0;margin-top:32px;border-bottom:1px solid var(--line)}
+.shop a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 0;border-top:1px solid var(--line);text-decoration:none}
+.shop a:hover b{text-decoration:underline;text-underline-offset:5px}
+.shop small{display:block;font-size:14px;color:var(--soft)}.shop i{font-style:normal;font-size:14px}

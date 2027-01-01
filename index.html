@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090b">
-<title>Luna | Smart Finds</title>
-<meta name="description" content="Digital tools for house cleaners and home bakers. Know your price before you say yes. One purchase, no subscription.">
-<meta property="og:title" content="Luna | Smart Finds">
+<title>Pricing Tools for House Cleaners and Home Bakers | Smart Finds</title>
+<meta name="description" content="Simple pricing tools for house cleaners and home bakers. See what a job costs you and what to charge. One payment, no subscription.">
+<meta property="og:title" content="Know your price before you say yes | Smart Finds">
 <meta property="og:description" content="Digital tools for house cleaners and home bakers. One purchase, no subscription.">
 <meta property="og:image" content="https://smartfindsbyluna.github.io/luna.webp">
 <meta property="og:url" content="https://smartfindsbyluna.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
 <style>
-:root{--bg:#08090b;--panel:#101215;--line:#2a2d31;--ink:#f3f0ea;--soft:#b3b0aa;--metal:linear-gradient(105deg,#fffdf8 0%,#cfc8ba 28%,#8f897d 46%,#f6f1e6 62%,#b9b2a3 100%)}
+:root{--bg:#090b0a;--panel:#111513;--line:#2b302d;--gold:#e6cda2;--green:#0e3b2e;--ivory:#f5f0e6;--dark:#1a1813;--ink:#f3f0ea;--soft:#b3b0aa;--metal:linear-gradient(105deg,#fbeccb 0%,#e9cf9c 34%,#c9a467 58%,#f3deb2 100%)}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
 main{overflow:clip}
@@ -109,49 +109,126 @@ footer p{max-width:72ch}footer p+p{margin-top:10px}
 dialog{margin:auto;padding:0;border:0;background:none;color:var(--ink);max-width:none;max-height:none}
 dialog::backdrop{background:#08090bed}
 dialog video{display:block;height:min(82svh,calc(92vw*16/9));aspect-ratio:9/16;border-radius:16px;background:#000}
-.shut{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;border-radius:99px;border:1px solid #6d6a64;background:none;color:var(--ink);font:400 15px Sora,system-ui,sans-serif;cursor:pointer}
+.shut{display:block;margin:12px auto 0;min-height:48px;padding:0 24px;border-radius:99px;border:1px solid #6d6a64;background:none;color:var(--ink);font:400 15px Sora,system-ui,sans-serif;cursor:pointer}
+/* cores e venda, 01/01/2027: preto quente, dourado para agir, verde dos produtos, marfim para respirar */
+html{scroll-behavior:smooth}
+.tool,.bundle,#tools,#pick,#questions{scroll-margin-top:24px}
+.btn{color:var(--dark)}
+.top nav a{padding:12px 0}
+.hero .for{margin:0 0 14px;color:var(--gold);font-size:16px;font-weight:400}
+.hero .facts{margin-top:20px;font-size:15px;max-width:none}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .go .btn{margin:0}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:1px solid #8b7a58;font-weight:400;font-size:15px;text-decoration:none;transition:background .3s}
+.ghost:hover{background:#e6cda21f}
+.ticket{display:none}
+.hero .eg{margin-top:20px;color:#f3deb2;font-size:16px}
+.hero .eg+.facts{margin-top:4px}
+.screen{background:#2b302d;box-shadow:0 50px 90px -30px #000}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(#090b0acc 56px,#090b0a73 120px,#090b0a00 30%,#090b0a26 46%,#090b0aa6 60%)}
+.pick{padding-top:64px}
+.pick ul{list-style:none;padding:0;margin-top:28px;border-bottom:1px solid var(--line)}
+.pick a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.pick a:hover{padding-left:12px}
+.pick b{font-weight:400;font-size:18px}
+.pick i{font-style:normal;color:var(--gold)}
+.bundle{display:grid;gap:8px 48px;margin:44px 0 12px;padding:32px 26px;border-radius:20px;background:linear-gradient(120deg,#0e3b2e,#14523f)}
+.bundle h3{font-weight:300;font-size:28px;letter-spacing:-.02em;line-height:1.25}
+.bundle p{color:#d6e4dc;margin-top:10px;max-width:44ch}
+.bundle .price small{color:#d6e4dc}
+.ivory{background:var(--ivory);color:var(--dark);margin-top:56px;padding:16px 0 48px}
+.ivory .change th{color:#665f50}.ivory .change th+th{color:#0e5a43}
+.ivory .change td{color:#5b5547;border-color:#d9d0bd}.ivory .change td+td{color:var(--dark)}
+.ivory .note{color:#5b5547}
+.free{padding-top:72px;padding-bottom:72px;display:grid;gap:26px;justify-items:start}
+.free p{color:var(--soft);margin-top:14px;max-width:52ch}
+.trust{margin-top:0}
+.trust .btn{margin-top:36px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:22px}
+footer nav a{padding:12px 0;color:var(--ink);text-underline-offset:5px}
+@media(max-width:819px){.portrait{top:-64px;bottom:22%}.hero .facts{font-size:14px}.hero .wrap{padding-bottom:28px}}
+@media(min-width:820px){
+ h1{font-size:clamp(40px,4.7vw,66px)}
+ .portrait::after{display:none}
+ .hero .eg{display:none}
+ .hero .eg+.facts{margin-top:20px}
+ .ticket{display:block;position:absolute;z-index:2;right:calc(max(4vw,50vw - 560px) + min(38vw,470px) - 90px);bottom:13%;width:230px;padding:18px 20px;border-radius:18px;background:#0e3b2ef2;box-shadow:0 30px 60px -20px #000;color:#eef5f0;font-size:15px}
+ .ticket span{font-size:13px;color:#bcd3c7}
+ .hero .ticket p{display:flex;justify-content:space-between;margin:8px 0 0;font-size:15px;color:#d6e4dc}
+ .ticket i{font-style:normal}
+ .hero .ticket .sum{margin-top:12px;padding-top:12px;border-top:1px solid #3d6e5d;align-items:baseline;color:#fff}
+ .ticket .sum i+i{font-size:30px;font-weight:300;color:#f3deb2;line-height:1}
+}
+@media(min-width:820px) and (max-width:1120px){
+ .ticket{right:auto;left:auto;right:calc(4vw + 12px);bottom:9%}
+}
+@media(min-width:820px){
+ .bundle{grid-template-columns:1fr auto;align-items:center;padding:44px 48px}
+ .bundle .buy{margin:0}
+ .free{grid-template-columns:1fr auto;align-items:end;padding-top:96px;padding-bottom:96px}
+ .pick{padding-top:72px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pick a,.ghost{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="/">Smart Finds</a>
-  <nav aria-label="Social"><a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@smartfindsbyluna" target="_blank" rel="noopener">TikTok</a></nav>
+  <nav aria-label="Main"><a href="#tools">Tools</a><a href="Free-Tools.html">Free</a><a href="#questions">Questions</a></nav>
 </div></header>
 <main>
 <div class="hero">
   <div class="ring"></div>
   <div class="portrait"><img src="luna.webp" alt="Luna, the AI-generated face of Smart Finds" width="1050" height="1400"></div>
+  <div class="ticket" aria-hidden="true"><span>Example from Clean Quote</span><p><i>Your costs</i><i>$160</i></p><p><i>Left over</i><i>$40</i></p><p class="sum"><i>Price to ask</i><i>$200</i></p></div>
   <div class="wrap">
-    <h1><span>Know your worth.</span> <span>Then price it.</span></h1>
-    <p>Stop guessing what to charge. Know what you keep from every job, and answer "how much?" with confidence.</p>
-    <a class="btn" href="#tools">See the tools</a>
+    <p class="for">For house cleaners and home bakers</p>
+    <h1><span>Know your price</span> <span>before you say yes.</span></h1>
+    <p>Simple tools that show what a job really costs you, what to charge and what you keep.</p>
+    <div class="go"><a class="btn" href="#pick">Find my tool</a><a class="ghost" href="Free-Tools.html">Try a free one</a></div>
+    <p class="eg">Example: $160 in costs + $40 left over = $200 to ask.</p>
+    <p class="facts">From $7. One payment. Made for a computer.</p>
   </div>
 </div>
 
+<section class="wrap pick" id="pick" aria-label="Find your tool">
+  <h2>What do you need today?</h2>
+  <ul>
+    <li><a href="#clean-quote"><b>I need to price a cleaning job</b><i>Clean Quote, $9</i></a></li>
+    <li><a href="#clean-ledger"><b>I need to know who still owes me</b><i>Clean Ledger, $9</i></a></li>
+    <li><a href="#bake-cost"><b>I need to price my baking</b><i>Bake Cost, $7</i></a></li>
+    <li><a href="#widget"><b>I build websites for cleaning companies</b><i>Estimate Widget, $29</i></a></li>
+  </ul>
+</section>
+
 <section class="wrap tools" id="tools">
   <h2>The tools</h2>
-  <article class="tool">
+  <article class="tool" id="clean-quote">
     <div class="stage"><div class="screen"><img src="clean-quote.webp" alt="Clean Quote showing $160 in costs and a suggested price of $200 per visit" width="1000" height="562"></div></div>
     <div><h3>Clean Quote</h3><p class="who">For house cleaners</p>
     <p class="say">A client asks for a price. You already know your number, what it covers and what you keep. Then you hand them a printed proposal instead of a guess.</p>
     <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/lvjbcr" target="_blank" rel="noopener">Get Clean Quote</a></div>
     <button class="how" type="button" data-v="how-clean-quote.mp4"><img src="how-clean-quote.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Clean Quote works</b><small>33-second video, with sound</small></span></button></div>
   </article>
-  <article class="tool">
+  <article class="tool" id="clean-ledger">
     <div class="stage"><div class="screen"><img src="clean-ledger.webp" alt="Clean Ledger showing payments received, expenses, net cash flow and unpaid jobs" width="1000" height="562" loading="lazy"></div></div>
     <div><h3>Clean Ledger</h3><p class="who">For house cleaners</p>
     <p class="say">Close the week knowing who still owes you and what you really kept, without digging through old messages and receipts.</p>
     <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/clean-ledger" target="_blank" rel="noopener">Get Clean Ledger</a></div>
     <button class="how" type="button" data-v="how-clean-ledger.mp4"><img src="how-clean-ledger.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Clean Ledger works</b><small>27-second video, with sound</small></span></button></div>
   </article>
-  <article class="tool">
+  <aside class="bundle" id="bundle">
+    <div><h3>Clean Quote + Clean Ledger</h3><p>Price the job, then track who paid. Both tools for $14 instead of $18 bought separately.</p></div>
+    <div class="buy"><span class="price">$14<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/rflitd" target="_blank" rel="noopener">Get both tools</a></div>
+  </aside>
+  <article class="tool" id="bake-cost">
     <div class="stage"><div class="screen"><img src="bake-cost.webp" alt="Bake Cost showing a cookie recipe and its price sheet" width="1000" height="562" loading="lazy"></div></div>
     <div><h3>Bake Cost</h3><p class="who">For home bakers</p>
     <p class="say">Take the next order knowing your time is in the price too. See what to charge per cookie, per dozen and per order.</p>
     <div class="buy"><span class="price">$7<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/ttnhnd" target="_blank" rel="noopener">Get Bake Cost</a></div>
     <button class="how" type="button" data-v="how-bake-cost.mp4"><img src="how-bake-cost.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Bake Cost works</b><small>33-second video, with sound</small></span></button></div>
   </article>
-  <article class="tool">
+  <article class="tool" id="widget">
     <div class="stage"><div class="screen"><img src="estimate-widget.webp" alt="Cleaning estimate form beside an estimated price range" width="1000" height="562" loading="lazy"></div></div>
     <div><h3>Estimate Widget</h3><p class="who">For web designers</p>
     <p class="say">Give your client's visitors a price range right on the website, even while the owner is out cleaning. Source code included.</p>
@@ -161,7 +238,7 @@ dialog video{display:block;height:min(82svh,calc(92vw*16/9));aspect-ratio:9/16;b
   <p class="note">Real screens from each tool, filled with made-up example data.</p>
 </section>
 
-<section class="wrap change">
+<section class="ivory"><div class="wrap change">
   <h2>What changes for you</h2>
   <table>
     <thead><tr><th scope="col">Today</th><th scope="col">With the tools</th></tr></thead>
@@ -173,37 +250,26 @@ dialog video{display:block;height:min(82svh,calc(92vw*16/9));aspect-ratio:9/16;b
     </tbody>
   </table>
   <p class="note">The tools do the math. Your results depend on your prices, your clients and your work.</p>
+</div></section>
+<section class="wrap free">
+  <div><h2>Not ready to buy? Start free.</h2><p>A price worksheet, an offer checker, ready client messages and an unpaid jobs log for house cleaners. No sign-up.</p></div>
+  <a class="ghost" href="Free-Tools.html">Open the free tools</a>
 </section>
-<section class="wrap" style="padding-top:56px;padding-bottom:24px"><h2>Start free.</h2><p class="note" style="margin-top:14px;font-size:16px;max-width:48ch">A price worksheet, an offer checker, ready client messages and an unpaid jobs log for house cleaners. No sign-up.</p><a class="btn" style="margin-top:24px" href="Free-Tools.html">Open the free tools</a></section>
-<section class="trust"><div class="wrap">
+<section class="trust" id="questions"><div class="wrap">
   <h2>Before you buy</h2>
   <dl>
-    <div><dt>Secure checkout on Gumroad</dt><dd>Gumroad handles the payment and gives you the download. This page never asks for your card.</dd></div>
-    <div><dt>30-day money back guarantee</dt><dd>Not for you? Ask for your money back within 30 days of purchase.</dd></div>
-    <div><dt>No subscription</dt><dd>Each tool is a single purchase.</dd></div>
-    <div><dt>Made for desktop</dt><dd>The tools need a desktop computer and browser. They are in English and use US dollars. Phones have not been tested.</dd></div>
-    <div><dt>Ask first</dt><dd>Send a message on <a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a> with any question.</dd></div>
+    <div><dt>Can I use it on my phone?</dt><dd>The tools are made for a computer browser. You can buy on your phone and open the files later on your computer. Phones have not been tested.</dd></div>
+    <div><dt>Is there a monthly fee?</dt><dd>No. You pay once for each tool.</dd></div>
+    <div><dt>What if it is not for me?</dt><dd>Ask for your money back within 30 days of purchase.</dd></div>
+    <div><dt>How do I pay and get the files?</dt><dd>Checkout is on Gumroad, which takes the payment and gives you the download. This page never asks for your card.</dd></div>
+    <div><dt>Will it tell me the right price?</dt><dd>It does the math with your own hours, costs and target. You decide the final price.</dd></div>
+    <div><dt>Have another question?</dt><dd>Send a message on <a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a>.</dd></div>
   </dl>
+  <a class="btn" href="#tools">Choose your tool</a>
 </div></section>
-
-<section class="wrap edit">
-  <h2>The skincare edit</h2>
-  <p>#ad These are affiliate links. As an Amazon Associate I earn from qualifying purchases. Check current prices and ingredients on Amazon, and patch-test new products.</p>
-  <ul>
-    <li><a href="https://link.amazon/B04CT41cp" target="_blank" rel="nofollow sponsored noopener"><span><b>Vanicream Daily Facial Moisturizer</b><small>Fragrance-free moisturizer</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/A0i1MNpXo" target="_blank" rel="nofollow sponsored noopener"><span><b>Neutrogena Hydro Boost Water Gel</b><small>Gel moisturizer</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B0cfOO60V" target="_blank" rel="nofollow sponsored noopener"><span><b>e.l.f. Holy Hydration! Face Cream</b><small>Face cream</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B0bE8pfZU" target="_blank" rel="nofollow sponsored noopener"><span><b>CeraVe Hydrating Facial Cleanser</b><small>Face wash</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B0838ZDL3" target="_blank" rel="nofollow sponsored noopener"><span><b>Beauty of Joseon Dayscreen SPF 30</b><small>Daily sunscreen</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B053BG33v" target="_blank" rel="nofollow sponsored noopener"><span><b>COSRX Snail 96% Mucin Essence</b><small>Essence</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B0cqdw47T" target="_blank" rel="nofollow sponsored noopener"><span><b>The Ordinary Niacinamide 10% + Zinc 1%</b><small>Serum</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B07hemEPD" target="_blank" rel="nofollow sponsored noopener"><span><b>Acure Brightening Vitamin C Serum</b><small>Serum</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B07kJsugQ" target="_blank" rel="nofollow sponsored noopener"><span><b>MEDITHERAPY Retinal Skin Booster</b><small>Retinal treatment</small></span><i>Amazon</i></a></li>
-    <li><a href="https://link.amazon/B01JjxYQH" target="_blank" rel="nofollow sponsored noopener"><span><b>Hero Cosmetics Mighty Patch</b><small>Pimple patches</small></span><i>Amazon</i></a></li>
-  </ul>
-</section>
 </main>
 <footer><div class="wrap">
+  <nav aria-label="More"><a href="Skincare.html">Luna's skincare picks</a><a href="https://www.instagram.com/smartfindsbyluna" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@smartfindsbyluna" target="_blank" rel="noopener">TikTok</a></nav>
   <p>Luna is an AI-generated character, and the videos on this account are made with AI. The tools are built with AI assistance by a small independent maker.</p>
   <p>The calculators give estimates. They do not guarantee a profit or replace tax advice.</p>
 </div></footer>
