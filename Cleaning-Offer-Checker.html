@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Is This House Cleaning Job Worth It? Free Calculator</title>
+<meta name='description' content='See what a house cleaning offer pays per hour after travel time and expenses. Free calculator for independent cleaners.'>
+<meta name="theme-color" content="#08090b">
+<link rel="canonical" href="https://smartfindsbyluna.github.io/Cleaning-Offer-Checker.html">
+<link rel="stylesheet" href="free.css">
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="/">Smart Finds</a><a href="Free-Tools.html">Free tools</a></nav>
+<h1>Is this house cleaning job worth it?</h1>
+<p>A client offers a price. Estimate what remains per working hour after the expenses you enter, including travel time. Your entries are not saved by this page.</p>
+<form id='form' novalidate>
+<label for='offer'>Price the client offered ($)</label>
+<input id='offer' type='number' inputmode='decimal' min='0' max='9999999' step='any' required>
+<label for='clean'>Cleaning hours</label>
+<input id='clean' type='number' inputmode='decimal' min='0.01' max='9999999' step='any' required>
+<label for='travel'>Round-trip travel, in hours (30 min = 0.5)</label>
+<input id='travel' type='number' inputmode='decimal' min='0' max='9999999' step='any' value='0' required>
+<label for='expenses'>Supplies, fuel and parking for this job ($)</label>
+<input id='expenses' type='number' inputmode='decimal' min='0' max='9999999' step='any' value='0' required>
+<label for='rate'>What you want to earn per hour ($)</label>
+<input id='rate' type='number' inputmode='decimal' min='0.01' max='9999999' step='any' required>
+<button type='submit'>Check the offer</button>
+</form>
+<p id='error' role='alert'></p>
+<div id='result' hidden aria-live='polite'>
+<div>Estimated amount per working hour after entered expenses</div>
+<div id='hourly'></div>
+<p id='verdict'></p>
+<label for='reply'>Reply you can edit and send</label>
+<textarea id='reply' rows='5'></textarea>
+<button type='button' id='copy'>Copy reply</button>
+<span id='copied' role='status'></span>
+</div>
+<h2>How is the estimate calculated?</h2>
+<p>Subtract the expenses you entered from the offered price, then divide by cleaning and travel hours:</p>
+<p><strong>(price − entered expenses) ÷ (cleaning hours + travel hours)</strong></p>
+<p>Fictional example: a client offers $80 for 3 hours of cleaning. The round trip takes half an hour and expenses are $12. That is ($80 − $12) ÷ 3.5 = $19.43 per hour. To reach a goal of $25 per hour, the price would need to be $99.50.</p>
+<h2>Compare with your own goal</h2>
+<p>Your goal depends on your costs and area. This estimate does not set a market rate and does not include taxes or expenses you leave out.</p>
+<p>Need a printable client proposal with an estimate and target margin? <a href='https://andreylpusa.gumroad.com/l/lvjbcr'>Clean Quote</a> is a separate offline calculator for desktop browsers, $9 USD one-time.</p>
+<p class='small'>Estimate only, based on your inputs. Created with AI assistance. No income guarantee.</p>
+<script>
+'use strict';
+function el(id){return document.getElementById(id)}
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2)}
+function read(id){return el(id).value.trim()===''?NaN:Number(el(id).value)}
+el('form').addEventListener('submit',function(e){
+ e.preventDefault();
+ var ids=['offer','clean','travel','expenses','rate'];
+ var fields=ids.map(el);
+ var values=fields.map(function(field){return Number(field.value)});
+ var offer=values[0],clean=values[1],travel=values[2],expenses=values[3],rate=values[4];
+ el('copied').textContent='';
+ if(!fields.every(function(field){return field.value.trim()!==''&&field.validity.valid})||!values.every(Number.isFinite)){
+  el('error').textContent='Enter valid numbers from 0 to 9,999,999. Cleaning hours and hourly goal must be above zero.';el('result').hidden=true;return;
+ }
+ var hours=clean+travel;
+ var hourly=(offer-expenses)/hours;
+ var needed=Math.ceil((hours*rate+expenses)*100-0.000001)/100;
+ if(!Number.isFinite(hours)||!Number.isFinite(hourly)||!Number.isFinite(needed)){
+  el('error').textContent='These values are too large to calculate safely. Enter smaller amounts.';el('result').hidden=true;return;
+ }
+ el('error').textContent='';
+ el('hourly').textContent=money(hourly)+' per hour';
+ if(offer>=needed){
+  el('verdict').textContent='This offer meets your hourly goal. The estimated minimum for that goal is '+money(needed)+'.';
+  el('reply').value='Thank you! '+money(offer)+' works for me for the cleaning we discussed. What day and time would suit you?';
+ }else{
+  el('verdict').textContent='This offer is '+money(needed-offer)+' short of your goal. The estimated price for that goal is '+money(needed)+'.';
+  el('reply').value='Thank you for the offer. For this job my price is '+money(needed)+'. If you have a set budget, we can talk about a shorter list of tasks.';
+ }
+ el('result').hidden=false;
+});
+el('form').addEventListener('input',function(){el('result').hidden=true;el('copied').textContent=''});
+el('copy').addEventListener('click',function(){
+ var t=el('reply');
+ function manual(){t.focus();t.select();el('copied').textContent='Text selected. Copy it from your keyboard or menu.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){el('copied').textContent='Copied.'},manual)}else{manual()}
+});
+</script>
+</body>
+</html>

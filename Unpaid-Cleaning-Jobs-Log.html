@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Printable Unpaid Cleaning Jobs Log for House Cleaners</title>
+<meta name="description" content="Free printable unpaid cleaning jobs log for house cleaners: list jobs not paid yet, see the total owed and print the sheet. No sign-up.">
+<meta name="theme-color" content="#08090b">
+<link rel="canonical" href="https://smartfindsbyluna.github.io/Unpaid-Cleaning-Jobs-Log.html">
+<link rel="stylesheet" href="free.css">
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="/">Smart Finds</a><a href="Free-Tools.html">Free tools</a></nav>
+<main>
+<h1>Free Printable Unpaid Cleaning Jobs Log</h1>
+<p>List the jobs you have not been paid for yet. Tick <strong>Paid</strong> when the money arrives and it leaves the total.</p>
+<ol class="screen">
+<li>Enter the job date, a client nickname and the amount in US dollars.</li>
+<li>Add a row for each unpaid job.</li>
+<li>Print the sheet or save it as a PDF.</li>
+</ol>
+<p class="note screen">Nothing is saved or sent. Print or save as PDF before you close this page.</p>
+<div id="rows"></div>
+<button type="button" id="add">Add job</button>
+<button type="button" id="example">Load made-up example</button>
+<button type="button" id="print">Print / Save PDF</button>
+<p class="total" aria-live="polite">Still owed: <span id="total">$0.00</span></p>
+<p class="note screen">Want to keep records between visits, with expenses and monthly totals? Clean Ledger, our paid tracker for desktop browsers, comes with our Clean Quote price calculator in a <a href="https://andreylpusa.gumroad.com/l/rflitd" rel="noopener">two-tool bundle</a>: $14 one-time, with a 30-day money-back guarantee. They are separate programs and do not share data.</p>
+<p class="note screen">Made with AI assistance. For recordkeeping only, not tax advice.</p>
+</main>
+<script>
+const rows = document.getElementById('rows');
+function field(type, label, value) {
+  const i = document.createElement('input');
+  i.type = type;
+  i.setAttribute('aria-label', label);
+  i.title = label;
+  if (type === 'checkbox') i.checked = !!value;
+  else { i.value = value || ''; i.placeholder = label; }
+  return i;
+}
+function total() {
+  let cents = 0;
+  rows.querySelectorAll('.row').forEach(r => {
+    const amount = Number(r.querySelector('[type=number]').value);
+    if (!r.querySelector('[type=checkbox]').checked && Number.isFinite(amount) && amount > 0) cents += Math.round(amount * 100);
+  });
+  document.getElementById('total').textContent = (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+}
+function addRow(date, client, amount, paid) {
+  const r = document.createElement('div');
+  r.className = 'row';
+  const number = field('number', 'Amount (USD)', amount);
+  number.min = '0';
+  number.step = '0.01';
+  const label = document.createElement('label');
+  label.append(field('checkbox', 'Paid', paid), ' Paid');
+  const del = document.createElement('button');
+  del.type = 'button';
+  del.className = 'del';
+  del.textContent = 'X';
+  del.setAttribute('aria-label', 'Remove job');
+  del.onclick = () => { r.remove(); total(); };
+  r.append(field('date', 'Job date', date), field('text', 'Client nickname', client), number, label, del);
+  rows.append(r);
+  total();
+}
+rows.addEventListener('input', total);
+rows.addEventListener('change', total);
+document.getElementById('add').onclick = () => addRow();
+document.getElementById('print').onclick = () => window.print();
+document.getElementById('example').onclick = () => {
+  const typed = [...rows.querySelectorAll('input:not([type=checkbox])')].some(i => i.value);
+  if (typed && !confirm('Replace what you typed with the made-up example?')) return;
+  rows.textContent = '';
+  addRow('2026-12-05', 'Oak Flat (made-up)', '120', false);
+  addRow('2026-12-12', 'Maple House (made-up)', '95', false);
+  addRow('2026-12-18', 'Pine Office (made-up)', '80', true);
+};
+for (let n = 0; n < 5; n++) addRow();
+</script>
+</body>
+</html>

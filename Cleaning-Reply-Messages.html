@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang='en-US'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Free Cleaning Client Message Templates: Quotes, Discounts, Late Payments</title>
+<meta name='description' content='Free message generator for house cleaners. Write a quote reply, answer a discount request or send a polite payment reminder. No sign-up.'>
+<meta name="theme-color" content="#08090b">
+<link rel="canonical" href="https://smartfindsbyluna.github.io/Cleaning-Reply-Messages.html">
+<link rel="stylesheet" href="free.css">
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="/">Smart Finds</a><a href="Free-Tools.html">Free tools</a></nav>
+<main>
+<h1>What do I text this client?</h1>
+<p>Pick a situation, fill in what you know, then copy the message and edit it as you like.</p>
+<label for='kind'>Situation</label>
+<select id='kind'>
+<option value='quote'>Send a price</option>
+<option value='info'>Ask for details before pricing</option>
+<option value='discount'>Client asks for a lower price</option>
+<option value='extra'>Client adds extra work</option>
+<option value='reminder'>Payment reminder</option>
+</select>
+<label for='client'>Client first name</label>
+<input id='client' autocomplete='off'>
+<label for='price'>Price or amount (USD)</label>
+<input id='price' type='number' min='0' step='0.01'>
+<label for='job'>Job or task (example: deep clean, inside the oven)</label>
+<input id='job' autocomplete='off'>
+<label for='day'>Date (example: Friday, January 8)</label>
+<input id='day' autocomplete='off'>
+<label for='message'>Your message</label>
+<textarea id='message'></textarea>
+<button type='button' id='copy'>Copy message</button>
+<p class='note' id='status' role='status'></p>
+<p class='note'>Nothing you type is saved or sent by this page. Check every detail before sending. Changing a field above rewrites the message.</p>
+<div class='offer'>
+<p><strong>Not sure what price to send?</strong> Clean Quote, our paid calculator, works it out from your hours, travel, expenses and target margin, and prepares a printable client proposal. $9 one-time, for desktop browsers. <a href='https://andreylpusa.gumroad.com/l/lvjbcr' rel='noopener'>See Clean Quote</a></p>
+<p class='note'>Made with AI assistance. These messages are suggestions, not legal advice.</p>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function build() {
+  const name = $('client').value.trim() || '[name]';
+  const n = Number($('price').value);
+  const price = n > 0 ? n.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '[price]';
+  const job = $('job').value.trim() || '[job]';
+  const day = $('day').value.trim() || '[date]';
+  const texts = {
+    quote: `Hi ${name}, thanks for reaching out! For the ${job}, my price is ${price}. I have ${day} available. Would you like me to hold that time for you? If the condition of the home or the task list is different from what we discussed, I will talk with you before changing the price.`,
+    info: `Hi ${name}, thanks for reaching out about the ${job}! So I can give you an accurate price, could you tell me the approximate square footage, the number of bedrooms and bathrooms, any pets, and when the home was last cleaned? A few photos would help too.`,
+    discount: `Hi ${name}, I understand wanting to stay within budget. My price for the ${job} is ${price}. I can't lower it for the same work, but I'm happy to shorten the task list and quote that instead. Which areas matter most to you?`,
+    extra: `Hi ${name}, happy to help with this: ${job}. It is outside what we first agreed, so the added cost would be ${price}. Would you like me to include it? I will wait for your OK before starting it.`,
+    reminder: `Hi ${name}, just a friendly reminder that ${price} for the ${job} on ${day} is still open on my side. If you already sent it, thank you, and please let me know so I can check.`
+  };
+  $('message').value = texts[$('kind').value];
+  $('status').textContent = '';
+}
+['kind', 'client', 'price', 'job', 'day'].forEach(id => $(id).addEventListener('input', build));
+$('kind').addEventListener('change', build);
+$('copy').onclick = async () => {
+  const box = $('message');
+  const missing = /\[(name|price|job|date)\]/.test(box.value);
+  let ok = false;
+  try { await navigator.clipboard.writeText(box.value); ok = true; }
+  catch (e) { box.select(); ok = document.execCommand('copy'); }
+  $('status').textContent = !ok ? 'Could not copy. Select the text and copy it manually.' : missing ? 'Copied. Replace the words in [brackets] before sending.' : 'Copied.';
+};
+build();
+</script>
+</body>
+</html>
