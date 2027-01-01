@@ -100,6 +100,16 @@ footer p{max-width:72ch}footer p+p{margin-top:10px}
  @keyframes rise{from{transform:rotateX(24deg) rotateY(-20deg) scale(.92)}}
 }}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}.btn,.edit li a{transition:none}}
+.how{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:0;border:0;background:none;color:var(--ink);font:400 16px/1.4 Sora,system-ui,sans-serif;text-align:left;cursor:pointer}
+.how img{width:58px;height:103px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.how small{display:block;font-weight:300;font-size:14px;color:var(--soft)}
+.how:hover b{text-decoration:underline;text-underline-offset:6px}
+.how b{font-weight:400}
+.how:focus-visible,.shut:focus-visible{outline:2px solid #fffdf8;outline-offset:4px}
+dialog{margin:auto;padding:0;border:0;background:none;color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:#08090bed}
+dialog video{display:block;height:min(82svh,calc(92vw*16/9));aspect-ratio:9/16;border-radius:16px;background:#000}
+.shut{display:block;margin:12px auto 0;min-height:44px;padding:0 24px;border-radius:99px;border:1px solid #6d6a64;background:none;color:var(--ink);font:400 15px Sora,system-ui,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -124,25 +134,29 @@ footer p{max-width:72ch}footer p+p{margin-top:10px}
     <div class="stage"><div class="screen"><img src="clean-quote.webp" alt="Clean Quote showing $160 in costs and a suggested price of $200 per visit" width="1000" height="562"></div></div>
     <div><h3>Clean Quote</h3><p class="who">For house cleaners</p>
     <p class="say">A client asks for a price. You already know your number, what it covers and what you keep. Then you hand them a printed proposal instead of a guess.</p>
-    <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/lvjbcr" target="_blank" rel="noopener">Get Clean Quote</a></div></div>
+    <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/lvjbcr" target="_blank" rel="noopener">Get Clean Quote</a></div>
+    <button class="how" type="button" data-v="how-clean-quote.mp4"><img src="how-clean-quote.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Clean Quote works</b><small>33-second video, with sound</small></span></button></div>
   </article>
   <article class="tool">
     <div class="stage"><div class="screen"><img src="clean-ledger.webp" alt="Clean Ledger showing payments received, expenses, net cash flow and unpaid jobs" width="1000" height="562" loading="lazy"></div></div>
     <div><h3>Clean Ledger</h3><p class="who">For house cleaners</p>
     <p class="say">Close the week knowing who still owes you and what you really kept, without digging through old messages and receipts.</p>
-    <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/clean-ledger" target="_blank" rel="noopener">Get Clean Ledger</a></div></div>
+    <div class="buy"><span class="price">$9<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/clean-ledger" target="_blank" rel="noopener">Get Clean Ledger</a></div>
+    <button class="how" type="button" data-v="how-clean-ledger.mp4"><img src="how-clean-ledger.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Clean Ledger works</b><small>27-second video, with sound</small></span></button></div>
   </article>
   <article class="tool">
     <div class="stage"><div class="screen"><img src="bake-cost.webp" alt="Bake Cost showing a cookie recipe and its price sheet" width="1000" height="562" loading="lazy"></div></div>
     <div><h3>Bake Cost</h3><p class="who">For home bakers</p>
     <p class="say">Take the next order knowing your time is in the price too. See what to charge per cookie, per dozen and per order.</p>
-    <div class="buy"><span class="price">$7<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/ttnhnd" target="_blank" rel="noopener">Get Bake Cost</a></div></div>
+    <div class="buy"><span class="price">$7<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/ttnhnd" target="_blank" rel="noopener">Get Bake Cost</a></div>
+    <button class="how" type="button" data-v="how-bake-cost.mp4"><img src="how-bake-cost.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Bake Cost works</b><small>33-second video, with sound</small></span></button></div>
   </article>
   <article class="tool">
     <div class="stage"><div class="screen"><img src="estimate-widget.webp" alt="Cleaning estimate form beside an estimated price range" width="1000" height="562" loading="lazy"></div></div>
     <div><h3>Estimate Widget</h3><p class="who">For web designers</p>
     <p class="say">Give your client's visitors a price range right on the website, even while the owner is out cleaning. Source code included.</p>
-    <div class="buy"><span class="price">$29<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/nwlkpy" target="_blank" rel="noopener">Get the widget</a></div></div>
+    <div class="buy"><span class="price">$29<small>one time</small></span><a class="btn" href="https://andreylpusa.gumroad.com/l/nwlkpy" target="_blank" rel="noopener">Get the widget</a></div>
+    <button class="how" type="button" data-v="how-estimate-widget.mp4"><img src="how-estimate-widget.jpg" alt="" width="58" height="103" loading="lazy"><span><b>See how Estimate Widget works</b><small>32-second video, with sound</small></span></button></div>
   </article>
   <p class="note">Real screens from each tool, filled with made-up example data.</p>
 </section>
@@ -192,5 +206,13 @@ footer p{max-width:72ch}footer p+p{margin-top:10px}
   <p>Luna is an AI-generated character, and the videos on this account are made with AI. The tools are built with AI assistance by a small independent maker.</p>
   <p>The calculators give estimates. They do not guarantee a profit or replace tax advice.</p>
 </div></footer>
+<dialog id="player" aria-label="How it works"><video controls playsinline preload="none"></video><button class="shut" type="button">Close</button></dialog>
+<script>
+const d=document.getElementById("player"),v=d.querySelector("video");
+document.querySelectorAll(".how").forEach(b=>b.onclick=()=>{v.src=b.dataset.v;v.poster=b.dataset.v.replace(".mp4",".jpg");d.showModal();v.play().catch(()=>{})});
+d.querySelector(".shut").onclick=()=>d.close();
+d.onclick=e=>{if(e.target===d)d.close()};
+d.onclose=()=>{v.pause();v.removeAttribute("src");v.load()};
+</script>
 </body>
 </html>
