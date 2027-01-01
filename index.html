@@ -15,7 +15,8 @@
 <style>
 :root{--bg:#08090b;--panel:#101215;--line:#2a2d31;--ink:#f3f0ea;--soft:#b3b0aa;--metal:linear-gradient(105deg,#fffdf8 0%,#cfc8ba 28%,#8f897d 46%,#f6f1e6 62%,#b9b2a3 100%)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--bg);scroll-behavior:smooth}
+html{background:var(--bg)}
+main{overflow:clip}
 body{font:300 16px/1.65 Sora,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 a{color:inherit}
@@ -32,7 +33,7 @@ a:focus-visible{outline:2px solid #fffdf8;outline-offset:4px}
 .ring{display:none}
 .hero .wrap{width:100%;padding-bottom:40px}
 h1 span{display:block}
-h1{font-weight:200;font-size:clamp(40px,11.4vw,92px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+h1{font-weight:200;font-size:clamp(32px,9.9vw,80px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
 .hero p{margin-top:18px;color:#d5d1c9;max-width:36ch;font-size:17px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:99px;background:var(--metal);background-size:220% 100%;color:#111;font-weight:600;font-size:15px;text-decoration:none;transition:background-position .7s cubic-bezier(.2,.7,.2,1)}
 .btn:hover{background-position:100% 0}
@@ -91,7 +92,7 @@ footer p{max-width:72ch}footer p+p{margin-top:10px}
  .screen{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
  @keyframes rise{from{transform:rotateX(24deg) rotateY(-20deg) scale(.92)}}
 }}
-@media(prefers-reduced-motion:reduce){.ring{animation:none}html{scroll-behavior:auto}.btn,.edit li a{transition:none}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.btn,.edit li a{transition:none}}
 </style>
 </head>
 <body>
